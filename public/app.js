@@ -69,7 +69,7 @@
   // ---------- vistas ----------
   function vistaQuienSoy() {
     app.innerHTML = `
-      <section class="tarjeta">
+      <section class="tarjeta quien">
         <h2>¿Quién sos? 🎅</h2>
         <p class="sub">Tocá tu cara para entrar</p>
         <div class="grilla">

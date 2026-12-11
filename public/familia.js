@@ -11,12 +11,10 @@
 // =============================================================
 
 window.FAMILIA = [
-  { id: "manu", nombre: "Manu", foto: "avatars/manu.jpg", emoji: "🎅" },
   { id: "papa", nombre: "Papá", foto: "avatars/papa.jpg", emoji: "🎅" },
-  { id: "luchi", nombre: "Luchi", foto: "avatars/luchi.jpg", emoji: "🦌" },
-  { id: "persona4", nombre: "Persona 4", foto: "avatars/persona4.jpg", emoji: "⛄" },
-  { id: "persona5", nombre: "Persona 5", foto: "avatars/persona5.jpg", emoji: "🧝" },
-  { id: "persona6", nombre: "Persona 6", foto: "avatars/persona6.jpg", emoji: "🐧" },
+  { id: "mama", nombre: "Mamá", foto: "avatars/mama.jpg", emoji: "🤶" },
+  { id: "manu", nombre: "Manu", foto: "avatars/manu.jpg", emoji: "🦌" },
+  { id: "luchi", nombre: "Luchi", foto: "avatars/luchi.jpg", emoji: "⛄" },
 ];
 
 // Título que aparece arriba de todo

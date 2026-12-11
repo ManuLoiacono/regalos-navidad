@@ -176,7 +176,7 @@
           <h2>${propia ? "Mi cartita" : `La cartita de ${esc(p.nombre)}`}</h2>
         </div>
         ${propia ? `<p class="sub">Tranqui: no vas a ver quién te regala qué. 🤫</p>` : ""}
-        ${compartida ? `<p class="sub">${esc(p.nombre)} no sabe escribir, así que cualquiera puede sumar ideas. 🐾</p>` : ""}
+        ${compartida ? `<p class="sub">Por falta de pulgares oponibles, podés escribir ideas de regalos para ${esc(p.nombre)} 🐾.</p>` : ""}
         ${lista.length ? `<ul class="lista">${filas}</ul>`
           : `<p class="vacio">${propia ? "Tu cartita está vacía. ¡Pedí algo!" : compartida ? "Todavía no hay ideas. ¡Sumá la primera!" : `${esc(p.nombre)} todavía no escribió su cartita.`}</p>`}
         ${propia ? `<button class="btn grande-btn" data-agregar>➕ Agregar un deseo</button>` : ""}

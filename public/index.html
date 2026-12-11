@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartitas de Navidad 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="nieve" aria-hidden="true"></div>
+
+  <header>
+    <h1 id="titulo">Las cartitas de la familia</h1>
+    <p id="cuenta"></p>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <button id="btn-qr" class="link">📱 Compartir con QR</button>
+  </footer>
+
+  <dialog id="dlg-qr">
+    <h2>Escaneá y sumate 🎁</h2>
+    <div id="qr"></div>
+    <p id="qr-url"></p>
+    <form method="dialog"><button class="btn">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dlg-item">
+    <form id="form-item">
+      <h2 id="form-titulo">Agregar a mi cartita</h2>
+      <label>¿Qué te gustaría? *
+        <input name="titulo" required maxlength="120" placeholder="Ej: Un libro de cocina" />
+      </label>
+      <label>Link (opcional)
+        <input name="link" maxlength="500" placeholder="https://..." inputmode="url" />
+      </label>
+      <label>Nota (opcional)
+        <textarea name="nota" maxlength="500" rows="3" placeholder="Talle, color, modelo, dónde se consigue..."></textarea>
+      </label>
+      <fieldset class="prio">
+        <legend>¿Cuánto lo querés?</legend>
+        <label><input type="radio" name="prioridad" value="3" /> ⭐⭐⭐ Muchísimo</label>
+        <label><input type="radio" name="prioridad" value="2" checked /> ⭐⭐ Bastante</label>
+        <label><input type="radio" name="prioridad" value="1" /> ⭐ Si sobra</label>
+      </fieldset>
+      <div class="acciones">
+        <button type="button" class="btn sec" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="familia.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

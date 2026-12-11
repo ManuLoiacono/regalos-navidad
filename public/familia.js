@@ -12,7 +12,7 @@
 
 window.FAMILIA = [
   { id: "manuel", nombre: "Manuel", foto: "avatars/manuel.jpg", emoji: "🎅" },
-  { id: "persona2", nombre: "Persona 2", foto: "avatars/persona2.jpg", emoji: "🤶" },
+  { id: "papa", nombre: "Papá", foto: "avatars/papa.jpg", emoji: "🎅" },
   { id: "persona3", nombre: "Persona 3", foto: "avatars/persona3.jpg", emoji: "🦌" },
   { id: "persona4", nombre: "Persona 4", foto: "avatars/persona4.jpg", emoji: "⛄" },
   { id: "persona5", nombre: "Persona 5", foto: "avatars/persona5.jpg", emoji: "🧝" },

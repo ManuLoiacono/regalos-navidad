@@ -7,6 +7,7 @@
   let yo = localStorage.getItem("yo");
   if (!porId[yo]) yo = null;
   let editando = null; // id del item que se edita
+  let paraQuien = null; // dueño de la lista donde se agrega
 
   document.title = (window.TITULO || "Cartitas") + " 🎄";
   $("#titulo").textContent = window.TITULO || "Las cartitas de la familia";
@@ -72,7 +73,7 @@
         <h2>¿Quién sos? 🎅</h2>
         <p class="sub">Tocá tu cara para entrar</p>
         <div class="grilla">
-          ${FAMILIA.map((p) => `
+          ${FAMILIA.filter((p) => !p.compartida).map((p) => `
             <button class="persona" data-yo="${esc(p.id)}">
               ${avatar(p, "grande")}
               <span>${esc(p.nombre)}</span>
@@ -83,6 +84,7 @@
 
   function vistaInicio() {
     const p = porId[yo];
+    if (!p || p.compartida) { yo = null; return vistaQuienSoy(); }
     const otros = FAMILIA.filter((x) => x.id !== yo);
     const mios = items.filter((i) => i.owner === yo).length;
     const reservo = items.filter((i) => i.reservadoPor === yo);
@@ -125,6 +127,7 @@
     const p = porId[id];
     if (!p) return (location.hash = "#/");
     const propia = id === yo;
+    const compartida = !!p.compartida;
     const lista = items
       .filter((i) => i.owner === id)
       .sort((a, b) => b.prioridad - a.prioridad || a.creado - b.creado);
@@ -132,6 +135,10 @@
     const filas = lista.map((i) => {
       let acciones = "";
       let marca = "";
+      const mia = compartida && i.agregadoPor === yo;
+      const editar = `
+          <button class="icono" data-editar="${i.id}" title="Editar">✏️</button>
+          <button class="icono" data-borrar="${i.id}" title="Borrar">🗑️</button>`;
       if (propia) {
         acciones = `
           <button class="icono" data-editar="${i.id}" title="Editar">✏️</button>
@@ -146,10 +153,14 @@
         marca = "reservado";
         acciones = `<span class="tag">Ya lo regala ${esc(porId[i.reservadoPor]?.nombre || "alguien")}</span>`;
       }
+      if (mia) acciones += editar;
+      const idea = compartida && i.agregadoPor && porId[i.agregadoPor]
+        ? `<div class="idea">💡 Idea de ${esc(porId[i.agregadoPor].nombre)}</div>` : "";
       return `
         <li class="item ${marca}">
           <div class="info">
             <div class="tit">${esc(i.titulo)} <span class="estrellas" title="Prioridad">${estrellas(i.prioridad)}</span></div>
+            ${idea}
             ${i.nota ? `<div class="nota">${esc(i.nota)}</div>` : ""}
             ${i.link ? `<a class="url" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">🔗 Ver link</a>` : ""}
           </div>
@@ -165,9 +176,11 @@
           <h2>${propia ? "Mi cartita" : `La cartita de ${esc(p.nombre)}`}</h2>
         </div>
         ${propia ? `<p class="sub">Tranqui: no vas a ver quién te regala qué. 🤫</p>` : ""}
+        ${compartida ? `<p class="sub">${esc(p.nombre)} no sabe escribir, así que cualquiera puede sumar ideas. 🐾</p>` : ""}
         ${lista.length ? `<ul class="lista">${filas}</ul>`
-          : `<p class="vacio">${propia ? "Tu cartita está vacía. ¡Pedí algo!" : `${esc(p.nombre)} todavía no escribió su cartita.`}</p>`}
+          : `<p class="vacio">${propia ? "Tu cartita está vacía. ¡Pedí algo!" : compartida ? "Todavía no hay ideas. ¡Sumá la primera!" : `${esc(p.nombre)} todavía no escribió su cartita.`}</p>`}
         ${propia ? `<button class="btn grande-btn" data-agregar>➕ Agregar un deseo</button>` : ""}
+        ${compartida ? `<button class="btn grande-btn" data-agregar="${esc(id)}">💡 Sumar una idea para ${esc(p.nombre)}</button>` : ""}
       </section>`;
   }
 
@@ -183,10 +196,12 @@
   const dlg = $("#dlg-item");
   const form = $("#form-item");
 
-  function abrirForm(item) {
+  function abrirForm(item, owner) {
     editando = item ? item.id : null;
+    paraQuien = owner || yo;
     form.reset();
-    $("#form-titulo").textContent = item ? "Editar deseo" : "Agregar a mi cartita";
+    $("#form-titulo").textContent = item ? "Editar deseo"
+      : paraQuien === yo ? "Agregar a mi cartita" : `Idea para ${porId[paraQuien]?.nombre || ""}`;
     if (item) {
       form.titulo.value = item.titulo;
       form.link.value = item.link || "";
@@ -209,9 +224,9 @@
     };
     try {
       if (editando) await api("items/" + editando, { method: "PUT", body: datos });
-      else await api("items", { method: "POST", body: { ...datos, owner: yo } });
+      else await api("items", { method: "POST", body: { ...datos, owner: paraQuien, agregadoPor: yo } });
       dlg.close();
-      toast(editando ? "Listo, actualizado ✨" : "¡Agregado a tu cartita! 🎄");
+      toast(editando ? "Listo, actualizado ✨" : paraQuien === yo ? "¡Agregado a tu cartita! 🎄" : "¡Idea sumada! 🐾");
       await cargar();
       render();
     } catch (err) {
@@ -236,11 +251,11 @@
         localStorage.removeItem("yo");
         return render();
       }
-      if ("agregar" in d) return abrirForm(null);
+      if ("agregar" in d) return abrirForm(null, d.agregar || yo);
       if (d.editar) return abrirForm(items.find((i) => i.id === d.editar));
       if (d.borrar) {
         const it = items.find((i) => i.id === d.borrar);
-        if (!confirm(`¿Borrar "${it.titulo}" de tu cartita?`)) return;
+        if (!confirm(`¿Borrar "${it.titulo}"?`)) return;
         await api("items/" + d.borrar, { method: "DELETE" });
         toast("Borrado");
       }

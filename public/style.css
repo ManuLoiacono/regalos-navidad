@@ -120,6 +120,7 @@ main { max-width: 760px; margin: 0 auto; padding: 12px 14px 40px; }
 .item.reservado.mio { opacity: 1; background: #eef8f1; }
 .item .tit { font-weight: 800; font-size: 1.05rem; }
 .item .estrellas { font-size: .8rem; margin-left: 4px; }
+.item .idea { font-size: .85rem; color: var(--verde); font-weight: 700; margin-top: 2px; }
 .item .nota { color: #6b5a4c; margin-top: 3px; white-space: pre-wrap; }
 .item .url { display: inline-block; margin-top: 4px; color: var(--verde); font-weight: 700; }
 .item .acc { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }

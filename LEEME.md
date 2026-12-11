@@ -30,6 +30,9 @@ functions/api/[[path]].js                          ← la "base de datos" (Cloud
    ```
 3. Hacé `git push` (ver abajo).
 
+Para una mascota (o alguien que no va a entrar), agregá `compartida: true`:
+no aparece en "¿Quién sos?" y cualquiera puede sumar ideas a su lista.
+
 ## Publicarlo en Cloudflare (gratis, desde GitHub)
 
 El código vive en GitHub (`ManuLoiacono/regalos-navidad`). Cloudflare lo publica solo cada vez que hacés `git push`.

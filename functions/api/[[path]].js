@@ -69,6 +69,7 @@ export async function onRequest({ request, env, params }) {
       link: limpiarLink(body.link),
       nota: limpio(body.nota, 500),
       prioridad: prioridad(body.prioridad),
+      agregadoPor: limpio(body.agregadoPor, 40) || owner,
       reservadoPor: null,
       creado: Date.now(),
     };
